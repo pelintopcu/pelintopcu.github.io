@@ -116,6 +116,13 @@ section[id],#play{scroll-margin-top:0}
 @media(max-width:820px){.bh{grid-template-columns:1fr}.bh>.em{width:58vw;justify-self:end;order:-1;margin:-20px -4vw -13vw 0;opacity:.95}.bh>div{position:relative}.bh.ix>.em{margin-bottom:-20vw}.pl a{grid-template-columns:22vw minmax(0,1fr);align-items:start}.pb p,.pb li{font-size:19px}}
 @media(max-width:640px){#top nav,#pg{gap:12px;font-size:16px;white-space:nowrap}#top nav a:first-child,#pg a:first-child{font-size:18px}}@media(max-width:375px){#top nav a:nth-child(4),#pg a:nth-child(4){display:none}}
 .pe+.nx{align-items:start;padding-left:var(--x);padding-right:var(--x);color:var(--deep)}.pe+.nx span{font-size:20px;font-weight:700;line-height:1.25}
+
+/* ---- the showreel ---- */
+#reel{position:relative;overflow:hidden;background:var(--night);color:var(--fog)}#reel video{display:block;width:100%;height:auto;aspect-ratio:1600/670;object-fit:cover;max-height:100svh}#reel.on video{object-fit:contain}
+#reel button{position:absolute;inset:0;width:100%;display:flex;align-items:flex-end;gap:clamp(14px,1.8vw,28px);padding:0 var(--x) clamp(20px,3vw,48px);background:linear-gradient(#081f1800 45%,#081f18cc);border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}#reel.on button{display:none}
+#reel i{flex:none;width:clamp(68px,8vw,128px);aspect-ratio:1;background:#f0653a;display:grid;place-items:center;transition:background .25s}#reel i:before{content:"";width:34%;height:40%;margin-left:9%;background:var(--night);clip-path:polygon(4% 0,100% 47%,0 100%)}#reel button:hover i{background:#f4cf68}
+#reel b{display:block;font-size:clamp(34px,5vw,80px);font-weight:700;line-height:1;letter-spacing:-.035em}#reel small{display:block;margin-top:8px;font-size:clamp(17px,1.5vw,22px);font-weight:500}#reel button:focus-visible{outline:4px solid #f4cf68;outline-offset:-8px}
+@media(max-width:820px){#reel:not(.on) video{aspect-ratio:4/3}}@media(max-width:640px){#top nav a.rl{display:none}}
 </style>
 </head>
 <body>
@@ -326,6 +333,12 @@ at.forEach((_,i)=>{const b=$("#m"+i);b.onclick=()=>{at[i]=(at[i]+1)%opt[i].lengt
 if($("#go canvas")){const a=$("#go"),c=$("#go canvas");let hot=0,k=0;["pointerenter","focus"].forEach(e=>a.addEventListener(e,()=>hot=1));["pointerleave","blur"].forEach(e=>a.addEventListener(e,()=>hot=0));
  live(a,c,([g,w,h],t,st)=>{k+=(hot-k)*.12;const R=Math.min(w,h)*.5,bo=st?2:Math.floor(t*6),P=(n,r0,r1,wd,col,o,sd)=>{for(let i=0;i<n;i++){const b=i/n*TAU+o+.05*Math.sin(t*.9+i*1.7);stroke(g,Array.from({length:16},(_,j)=>{const u=j/15,q=b+(.34-.2*k)*u*u,z=R*(r0+(r1-r0)*u);return[w/2+z*Math.cos(q),h/2+z*Math.sin(q),Math.max(.6,R*wd*Math.sin(Math.PI*clamp(u**.8*.86+.1,0,1))**.62)]}),16,col[i%col.length],i+sd,bo+i%3)}};
   P(9,.3,.9+.07*k,.2,["#ec5a30","#f3b48d","#ec5a30"],.2+t*.05,3);P(9,.25,.77+.05*k,.17,["#f5c9c9","#f3ead6","#f5c9c9"],.55+t*.05,21);blob(g,w/2,h/2,R*.55,"#f4cf68",4,bo*.4);grain(g,w,h)})}
+
+/* ---- The showreel: a silent loop until you press play, then the whole film with its music ---- */
+if($("#reel")){const x=$("#reel"),v=$("#reel video"),b=$("#reel button"),loop=v.getAttribute("src");let on=0;
+ if(!calm)new IntersectionObserver(es=>es.forEach(e=>{if(on){if(!e.isIntersecting)v.pause()}else e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.15}).observe(x);
+ b.onclick=()=>{on=1;x.classList.add("on");v.loop=false;v.muted=false;v.controls=true;v.src=v.dataset.full;v.play().catch(()=>{});v.focus({preventScroll:true})};
+ v.addEventListener("ended",()=>{if(!on)return;on=0;if(document.fullscreenElement)document.exitFullscreen();v.controls=false;v.muted=true;v.loop=true;v.src=loop;x.classList.remove("on");if(!calm)v.play().catch(()=>{})})}
 }
 </script>
 </body>
