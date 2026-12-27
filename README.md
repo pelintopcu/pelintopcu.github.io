@@ -2,7 +2,8 @@
 
 Portfolio and services website. Plain HTML, CSS and JavaScript, with no build step.
 
-- `index.html`: the whole site. Search for `const need`, `const more` (welcome questions) and `const work` (projects) to change texts.
+- `index.html`: the whole site. Search for `Edit here` to change services, links and projects.
+- `legal.html`: legal and privacy page. The tax number and address still have to be filled in.
 - `img/`: photos and short silent clips
 - `fonts/`: Climate Crisis and Familjen Grotesk, both under the SIL Open Font License
 
