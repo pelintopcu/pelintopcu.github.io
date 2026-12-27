@@ -303,7 +303,7 @@ if($("#go canvas")){const a=$("#go"),c=$("#go canvas");let hot=0,k=0;["pointeren
 /* ---- The showreel: a silent loop until you press play, then the whole film with its music ---- */
 if($("#reel")){const x=$("#reel"),v=$("#reel video"),b=$("#reel button"),loop=v.getAttribute("src");let on=0;
  if(!calm)new IntersectionObserver(es=>es.forEach(e=>{if(on){if(!e.isIntersecting)v.pause()}else e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.15}).observe(x);
- b.onclick=()=>{on=1;x.classList.add("on");v.loop=false;v.muted=false;v.controls=true;v.src=v.dataset.full;v.play().catch(()=>{});v.focus({preventScroll:true})};
+ b.onclick=()=>{on=1;x.classList.add("on");v.loop=false;v.muted=false;v.controls=true;v.src=Math.min(innerWidth,innerHeight)<700||(navigator.connection||{}).saveData?v.dataset.full.replace(".mp4","-m.mp4"):v.dataset.full;v.play().catch(()=>{});v.focus({preventScroll:true})};
  v.addEventListener("ended",()=>{if(!on)return;on=0;if(document.fullscreenElement)document.exitFullscreen();v.controls=false;v.muted=true;v.loop=true;v.src=loop;x.classList.remove("on");if(!calm)v.play().catch(()=>{})})}
 }
 </script>
